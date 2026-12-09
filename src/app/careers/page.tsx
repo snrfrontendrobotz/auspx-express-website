@@ -6,7 +6,6 @@ import { PageIntro } from "@/components/layout/PageIntro";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardTitle, CardDescription } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { db } from "@/db";
 import { vacancies } from "@/db/schema";
 
 export const dynamic = "force-dynamic";
@@ -17,11 +16,14 @@ export const metadata: Metadata = {
 };
 
 export default async function CareersPage() {
-  const openRoles = await db
-    .select()
-    .from(vacancies)
-    .where(eq(vacancies.published, true))
-    .orderBy(desc(vacancies.createdAt));
+  const databaseConfigured = Boolean(process.env.DATABASE_URL);
+  const openRoles = databaseConfigured
+    ? await (await import("@/db")).db
+        .select()
+        .from(vacancies)
+        .where(eq(vacancies.published, true))
+        .orderBy(desc(vacancies.createdAt))
+    : [];
 
   return (
     <PublicShell>
@@ -34,7 +36,9 @@ export default async function CareersPage() {
             <span className="ae-icon-tile"><Icon name="case" /></span>
             <CardTitle>Open positions</CardTitle>
             <CardDescription>
-              There are no published vacancies at the moment. You can still submit a general application below.
+              {databaseConfigured
+                ? "There are no published vacancies at the moment. You can still submit a general application below."
+                : "Vacancy listings are unavailable because the careers database has not been configured. You can still submit a general application below."}
             </CardDescription>
           </Card>
         ) : (

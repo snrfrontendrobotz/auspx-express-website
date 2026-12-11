@@ -68,7 +68,8 @@ export async function POST(request: Request) {
       { ok: true, reference: finalRef },
       { status: 201 }
     );
-  } catch {
+  } catch (error) {
+    console.error("Failed to submit career application", error);
     return NextResponse.json(
       { error: "Unable to submit application right now." },
       { status: 500 }

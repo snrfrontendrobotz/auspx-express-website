@@ -2,7 +2,7 @@
 
 This project uses standard Next.js environment conventions. All environment files live at the project root.
 
-> **Note:** Environments are documented here for local and future use; no external hosting or backend services are provisioned yet.
+> **Note:** Hosting and backend services are managed outside this repository.
 
 ## Rules
 
@@ -28,3 +28,14 @@ This project uses standard Next.js environment conventions. All environment file
 
 - Production environment variables will be configured directly in the hosting provider's dashboard when deployment is authorized.
 - Do not create or commit production secret files (such as `.env.production` with real secrets) in the repository.
+
+## Database migrations
+
+The application API routes require the PostgreSQL tables defined in `src/db/schema.ts`.
+Set `DATABASE_URL` to the target database in `.env.local` before running migrations:
+
+```bash
+npm run db:migrate
+```
+
+Apply migrations once to the production database before enabling application, support, or contact submissions. Do not run schema migrations as part of the Next.js build or commit database credentials.

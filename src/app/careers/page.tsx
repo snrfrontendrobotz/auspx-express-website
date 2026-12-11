@@ -17,13 +17,21 @@ export const metadata: Metadata = {
 
 export default async function CareersPage() {
   const databaseConfigured = Boolean(process.env.DATABASE_URL);
-  const openRoles = databaseConfigured
-    ? await (await import("@/db")).db
+  let openRoles: (typeof vacancies.$inferSelect)[] = [];
+  let vacancyLoadError = false;
+
+  if (databaseConfigured) {
+    try {
+      openRoles = await (await import("@/db")).db
         .select()
         .from(vacancies)
         .where(eq(vacancies.published, true))
-        .orderBy(desc(vacancies.createdAt))
-    : [];
+        .orderBy(desc(vacancies.createdAt));
+    } catch (error) {
+      console.error("Failed to load careers vacancies", error);
+      vacancyLoadError = true;
+    }
+  }
 
   return (
     <PublicShell>
@@ -37,7 +45,9 @@ export default async function CareersPage() {
             <CardTitle>Open positions</CardTitle>
             <CardDescription>
               {databaseConfigured
-                ? "There are no published vacancies at the moment. You can still submit a general application below."
+                ? vacancyLoadError
+                  ? "Vacancy listings are temporarily unavailable. You can still submit a general application below."
+                  : "There are no published vacancies at the moment. You can still submit a general application below."
                 : "Vacancy listings are unavailable because the careers database has not been configured. You can still submit a general application below."}
             </CardDescription>
           </Card>

@@ -27,6 +27,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "latest",
     "eslint-config-next": "latest",
+    "pg": "^8.23.1",
     "typescript": "latest"
   }
 }

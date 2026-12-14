@@ -185,16 +185,8 @@ export function ApplicationPreview() {
             Your application reference is <strong>{reference}</strong>.
           </Alert>
           <p className="ae-card-description">
-            Your application has been saved. Visit the applicant dashboard to view your status.
+            Your application has been saved. If your application moves forward, we will contact you by email.
           </p>
-          <div className="ae-actions">
-            <Link
-              href={reference ? `/careers/applicant?reference=${encodeURIComponent(reference)}` : "/careers/applicant"}
-              className="ae-btn ae-btn-primary ae-btn-md"
-            >
-              Open applicant dashboard
-            </Link>
-          </div>
         </div>
       )}
     </div>

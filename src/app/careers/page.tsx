@@ -82,15 +82,6 @@ export default async function CareersPage() {
               Start application <Icon name="arrow" />
             </Link>
           </Card>
-          <Card>
-            <CardTitle>Applicant dashboard</CardTitle>
-            <CardDescription>
-              Track your submitted applications, status updates and next steps.
-            </CardDescription>
-            <Link href="/careers/applicant" className="ae-text-link">
-              Open applicant dashboard <Icon name="arrow" />
-            </Link>
-          </Card>
         </div>
       </div>
     </PublicShell>

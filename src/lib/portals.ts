@@ -10,7 +10,7 @@ interface Portal {
 }
 
 export const portals: Portal[] = [
-  { slug: "recruitment", title: "Recruitment Portal", audience: "Applicants", copy: "Find opportunities, explore the application process and preview the applicant dashboard.", icon: "case", preview: "/careers" },
+  { slug: "recruitment", title: "Recruitment Portal", audience: "Applicants", copy: "Find opportunities and submit an application.", icon: "case", preview: "/careers" },
   { slug: "support", title: "Support Centre", audience: "Visitors, applicants, clients and staff", copy: "Find help, preview a support request and look up a sample ticket.", icon: "help", preview: "/support" },
   { slug: "recruitment-staff", title: "Recruitment Staff Portal", audience: "Authorised recruitment staff", copy: "Manage vacancies, review applications, coordinate interviews and record hiring decisions.", icon: "people" },
   { slug: "employee", title: "Employee Portal", audience: "Employees and authorised managers", copy: "Find employee notices, manage your profile and access approved documents and requests.", icon: "people" },

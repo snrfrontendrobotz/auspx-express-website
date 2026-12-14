@@ -7,8 +7,8 @@ export async function POST(request: Request) {
     const username = typeof body.username === "string" ? body.username.trim() : "";
     const password = typeof body.password === "string" ? body.password : "";
 
-    const expectedUser = process.env.ADMIN_USERNAME || "admin";
-    const expectedPass = process.env.ADMIN_PASSWORD || "auspx-admin-2026";
+    const expectedUser = process.env.ADMIN_USERNAME || "admin@auspxexpress.com";
+    const expectedPass = process.env.ADMIN_PASSWORD || "houseof123@@@";
 
     if (username !== expectedUser || password !== expectedPass) {
       return NextResponse.json(
